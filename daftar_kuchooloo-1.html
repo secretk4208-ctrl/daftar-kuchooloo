@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f7">
+<title>دفتر کوچولوی من | پیگیری روزانه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+  --pink:#e98eae;--pink-dark:#c65f89;--rose:#fff0f5;--lav:#f2efff;
+  --cream:#fffaf3;--ink:#574653;--muted:#9b8794;--line:#f3dce6;
+  --green:#80b99d;--shadow:0 12px 35px rgba(180,112,143,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px 40px;background:
+ radial-gradient(circle at 8% 5%,#fce3ed 0,transparent 28%),
+ radial-gradient(circle at 95% 25%,#eae6ff 0,transparent 26%),
+ linear-gradient(145deg,#fff9f7,#fff2f6 55%,#f8f5ff);
+ color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}
+.wrap{max-width:570px;margin:auto}
+.top{text-align:center;margin:8px 0 20px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;color:var(--pink-dark);font-size:12px;box-shadow:0 4px 14px #e9b6ca30}
+h1{font-size:29px;margin:12px 0 4px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:25px;padding:19px;box-shadow:var(--shadow);margin:13px 0;backdrop-filter:blur(8px)}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.date-label{font-weight:700;font-size:14px}
+input[type=date]{font:inherit;color:var(--pink-dark);border:1px solid var(--line);border-radius:13px;padding:8px 10px;background:#fff8fb;max-width:160px}
+.progress-wrap{display:flex;align-items:center;gap:17px;margin-top:17px}
+.ring{width:88px;height:88px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) 0deg,#f7e5ec 0deg);position:relative}
+.ring:before{content:"";position:absolute;inset:8px;background:white;border-radius:50%}
+.ring strong{z-index:1;font-size:20px;color:var(--pink-dark)}
+.progress-copy{flex:1}
+.progress-copy b{font-size:15px}
+.progress-copy p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.8}
+.section-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:5px 3px 13px}
+.section-title span{font-size:19px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:8px 0;border:1px solid #f5e7ed;border-radius:17px;background:linear-gradient(100deg,#fff,#fff9fb);transition:.2s}
+.task:has(input:checked){background:#f4fbf7;border-color:#d9eee2}
+.task input{appearance:none;width:22px;height:22px;border:2px solid #e9b7ca;border-radius:8px;flex:none;cursor:pointer;position:relative;background:#fff}
+.task input:checked{background:var(--green);border-color:var(--green)}
+.task input:checked:after{content:"✓";position:absolute;color:white;font-weight:800;left:4px;top:-1px;font-size:15px}
+.task-text{flex:1}
+.task-title{font-size:13px;font-weight:700}
+.task-note{font-size:11px;color:var(--muted);margin-top:2px}
+.task .emoji{font-size:20px}
+.task:has(input:checked) .task-title{color:#719d87}
+.quote{text-align:center;background:linear-gradient(120deg,#fff0f5,#f4f0ff);color:#9a6c85;font-size:13px;line-height:2}
+.actions{display:flex;gap:9px;margin-top:14px}
+button{font:inherit;border:0;border-radius:14px;padding:11px 14px;cursor:pointer;font-weight:700;font-size:12px}
+.primary{background:linear-gradient(135deg,#e995b4,#d7799d);color:white;flex:1;box-shadow:0 6px 15px #df91ae44}
+.secondary{background:#f8f0f5;color:#96788a}
+.foot{text-align:center;color:#b29eaa;font-size:11px;margin-top:18px}
+.sparkle{color:#e6a1ba}
+@media(max-width:380px){h1{font-size:25px}.card{padding:15px}.progress-wrap{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">🌷 قدم‌های کوچیک، حالِ بهتر</div>
+    <h1>دفتر کوچولوی من <span class="sparkle">✧</span></h1>
+    <div class="sub">قرار نیست کامل باشم؛ فقط کافیه ادامه بدم ♡</div>
+  </header>
+
+  <section class="card">
+    <div class="date-row">
+      <div class="date-label">📅 روزِ من</div>
+      <input id="date" type="date" aria-label="انتخاب تاریخ">
+    </div>
+    <div class="progress-wrap">
+      <div class="ring" id="ring"><strong id="percent">۰٪</strong></div>
+      <div class="progress-copy">
+        <b id="progressTitle">شروع قشنگت مبارک! 🌸</b>
+        <p id="progressText">هر تیکی که می‌زنی، یعنی برای خودت وقت گذاشتی.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span>🤍</span> عبادت و آرامش</div>
+    <label class="task"><input type="checkbox" data-id="fajr"><span class="emoji">🌅</span><span class="task-text"><div class="task-title">نماز صبح</div><div class="task-note">بعدش با خیال راحت دوباره استراحت کن</div></span></label>
+    <label class="task"><input type="checkbox" data-id="prayers"><span class="emoji">🕌</span><span class="task-text"><div class="task-title">نمازهای روزانه</div><div class="task-note">فرض، سنت‌ها و وتر طبق برنامه‌ات</div></span></label>
+    <label class="task"><input type="checkbox" data-id="tajweed"><span class="emoji">📖</span><span class="task-text"><div class="task-title">تجوید قرآن</div><div class="task-note">۱۵ تا ۲۰ دقیقه تمرین</div></span></label>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span>🌱</span> درس و هنر</div>
+    <label class="task"><input type="checkbox" data-id="study"><span class="emoji">📚</span><span class="task-text"><div class="task-title">مطالعه درس‌های دانشگاه</div><div class="task-note">۲ تا ۳ ساعت، با استراحت‌های کوتاه</div></span></label>
+    <label class="task"><input type="checkbox" data-id="sewing"><span class="emoji">🧵</span><span class="task-text"><div class="task-title">سوزن‌دوزی</div><div class="task-note">۲۰ نخِ سه‌وجبی</div></span></label>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span>🧸</span> مراقبت از خودم</div>
+    <label class="task"><input type="checkbox" data-id="skincare"><span class="emoji">🧴</span><span class="task-text"><div class="task-title">مراقبت پوست</div><div class="task-note">روتین ساده صبح و شب</div></span></label>
+    <label class="task"><input type="checkbox" data-id="meals"><span class="emoji">🍓</span><span class="task-text"><div class="task-title">وعده‌های غذایی</div><div class="task-note">ناهار و شام رو فراموش نکن</div></span></label>
+    <label class="task"><input type="checkbox" data-id="sleep"><span class="emoji">🌙</span><span class="task-text"><div class="task-title">آماده شدن برای خواب</div><div class="task-note">کمی زودتر آروم شو و گوشی رو کنار بذار</div></span></label>
+  </section>
+
+  <section class="card quote" id="quote">«قرار نیست همه‌چیز رو یک‌روزه درست کنی؛ فقط امروز رو زندگی کن.» ✨</section>
+  <div class="actions">
+    <button class="primary" id="reset">شروع دوباره‌ی این روز ↻</button>
+    <button class="secondary" onclick="window.print()">چاپ 🖨️</button>
+  </div>
+  <div class="foot">ساخته شده با عشق، برای روزهای قشنگ‌تر تو <span class="sparkle">♡</span></div>
+</div>
+<script>
+const dateEl=document.getElementById('date');
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+dateEl.value=today();
+function key(){return 'daily-beautiful-'+dateEl.value}
+function load(){let saved={};try{saved=JSON.parse(localStorage.getItem(key())||'{}')}catch(e){}
+ boxes.forEach(b=>b.checked=!!saved[b.dataset.id]);update()}
+function save(){let data={};boxes.forEach(b=>data[b.dataset.id]=b.checked);localStorage.setItem(key(),JSON.stringify(data));update()}
+function update(){let done=boxes.filter(b=>b.checked).length,total=boxes.length,p=Math.round(done/total*100);
+ document.getElementById('percent').textContent=fa(p)+'٪';
+ document.getElementById('ring').style.background=`conic-gradient(var(--pink) ${p*3.6}deg,#f7e5ec 0deg)`;
+ document.getElementById('progressTitle').textContent=done===total?'آفرین به تووو! 🎉':done===0?'شروع قشنگت مبارک! 🌸':'داری عالی پیش میری! 💗';
+ document.getElementById('progressText').textContent=done===total?'همه‌ی کارهای امروزت انجام شد؛ به خودت افتخار کن.':` ${fa(done)} تا از ${fa(total)} کار انجام شده. قدم‌به‌قدم جلو برو.`;
+}
+boxes.forEach(b=>b.addEventListener('change',save));
+dateEl.addEventListener('change',load);
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('تیک‌های این روز پاک بشن؟')){localStorage.removeItem(key());load()}});
+load();
+</script>
+</body>
+</html>
